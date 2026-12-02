@@ -3600,5 +3600,62 @@
       "NamePlateIDOffset": 0x38,
       "PlayerNameOffset": 0x40,
     }
+  },
+  "31042596E987D00A8A2F1E14A74EFF3F78ADC7852A0AB222D733340B833AA7F1": {
+    "Description": "vTODOs (steam build 26576233)",
+    "AmongUsClientOffset": 0x300DAA8,
+    "GameDataOffset": 0x2FD1C60,
+    "MeetingHudOffset": 0x3005F48,
+    "GameStartManagerOffset": 0x303F7A8,
+    "HudManagerOffset": 0x303FD28,
+    "ServerManagerOffset": 0x3041968,
+    "TempDataOffset": 0x2FC6DE8,
+    "GameOptionsOffset": 0x2FD2B78,
+
+    "MeetingHudPtr": [0x3005F48, 0xB8, 0x0],
+    "MeetingHudCachePtrOffsets": [0x10],
+    "MeetingHudStateOffsets": [0xE0],
+    "GameStateOffsets": [0x300DAA8, 0xB8, 0x0, 0xAC],
+    "AllPlayerPtrOffsets": [0x2FD1C60, 0xB8, 0x0, 0x20],
+    "AllPlayersOffsets": [0x10],
+    "PlayerCountOffsets": [0x18],
+    "ExiledPlayerIdOffsets": [0x3005F48, 0xB8, 0x0, 0xF8, 0x38],
+    "RawGameOverReasonOffsets": [0x2FC6DE8, 0xB8, 0x10],
+    "WinningPlayersPtrOffsets": [0x2FC6DE8, 0xB8, 0x0],
+    "WinningPlayersOffsets": [0x10],
+    "WinningPlayerCountOffsets": [0x18],
+    "GameCodeOffsets": [0x303F7A8, 0xB8, 0x0, 0x70, 0xE0],
+    "PlayRegionOffsets": [0x3041968, 0xB8, 0x0, 0x28, 0x10, 0x10],
+    "PlayMapOffsets": [0x2FD2B78, 0xB8, 0x0, 0x28, 0x1C],
+    "StringOffsets": [0x10, 0x14],
+    "AddPlayerPtr": 0x8,
+    "PlayerListPtr": 0x20,
+    "PlayerInfoStructOffsets": {
+      "PlayerIDOffset": 0x38,
+      "OutfitsOffset": [0x58, 0x18, 0x30],
+      "PlayerLevelOffset": 0x60,
+      "DisconnectedOffset": 0x64,
+      "RoleTypeOffset": [0x68, 0x20],
+      "RoleTeamTypeOffset": [0x68, 0x74],
+      "TasksOffset": 0x70,
+      "IsDeadOffset": 0x78,
+      "ObjectOffset": 0x80
+    },
+    "WinningPlayerDataStructOffsets": {
+      "PlayerNameOffset": 0x10,
+      "OutfitOffset": 0x18,
+      "IsYouOffset": 0x20,
+      "IsImposterOffset": 0x21,
+      "IsDeadOffset": 0x22
+    },
+    "PlayerOutfitStructOffsets": {
+      "ColorIDOffset": 0x10,
+      "HatIDOffset": 0x18,
+      "PetIDOffset": 0x20,
+      "SkinIDOffset": 0x28,
+      "VisorIDOffset": 0x30,
+      "NamePlateIDOffset": 0x38,
+      "PlayerNameOffset": 0x40
+    }
   }
 }

@@ -62,6 +62,7 @@ namespace AUCapture_WPF {
         private readonly bool Updated;
 
         public MainWindow() {
+            LocalizationSetup.RegisterBundledCultures();
             InitializeComponent();
             
             var appFolder = Path.GetDirectoryName(Process.GetCurrentProcess().MainModule.FileName);
@@ -147,7 +148,15 @@ namespace AUCapture_WPF {
                 }
             }
             else {
-                Translator.Culture = CultureInfo.GetCultureInfo(context.Settings.language);
+                try {
+                    var saved = CultureInfo.GetCultureInfo(context.Settings.language);
+                    if (Translator.ContainsCulture(saved)) {
+                        Translator.Culture = saved;
+                    }
+                }
+                catch (CultureNotFoundException) {
+                    // Unknown language in the settings file; fall back to the default culture.
+                }
             }
             Translator.CurrentCultureChanged += TranslatorOnCurrentCultureChanged; 
             context.Players.CollectionChanged += PlayersOnCollectionChanged;

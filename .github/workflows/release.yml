@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: read # SignPath reads the job and downloads the unsigned artifact
 
 jobs:
   release:
@@ -29,6 +30,24 @@ jobs:
       - name: Publish
         run: |
           dotnet publish "AUCapture-WPF\AUCapture-WPF.csproj" -p:PublishProfile=PubProfile -p:AssemblyVersion=${{ github.ref_name }}.0
+
+      - name: Upload unsigned exe
+        id: upload-unsigned
+        uses: actions/upload-artifact@v7
+        with:
+          name: unsigned
+          overwrite: true # lets "re-run failed jobs" re-upload
+          path: AUCapture-WPF\bin\Release\netcoreapp3.1\publish\AUCapture-WPF.exe
+
+      - name: Sign with SignPath
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          github-artifact-id: ${{ steps.upload-unsigned.outputs.artifact-id }}
+          output-artifact-directory: AUCapture-WPF\bin\Release\netcoreapp3.1\publish
 
       - name: Relocate
         run: |
